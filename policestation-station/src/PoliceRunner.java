@@ -1,37 +1,65 @@
 import com.xworkz.police.Police;
+import constant.Gender;
+
+import java.util.Scanner;
 
 public class PoliceRunner {
-    public static void main(String args[]){
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter the number of police detail u want to enter");
+        int size=sc.nextInt();
 
-        Police police=new Police();
-        police.setPoliceName("KempeGowda");
+        PoliceStation policeStation=new PoliceStation(size);
 
-        Police police1=new Police();
-        police1.setPoliceName("SooryaNarayan");
+        System.out.println("The available police are"+policeStation.polices.length);
 
-        Police police2=new Police();
-        police2.setPoliceName("Surya");
+        for(int i=0;i<size;i++){
+            Police police=new Police();
 
-        Police police3=new Police();
-        police3.setPoliceName("Raj");
+            System.out.println("Enter the police ID");
+            police.setPoliceId(sc.nextInt());
 
-        Police police4=new Police();
-        police4.setPoliceName("Sri Ram");
+            System.out.println("Enter the police name");
+            police.setPoliceName(sc.next());
 
-        Police police5=new Police();
-        police5.setPoliceName("Sajan");
+            System.out.println("Enter the police rank");
+            police.setRank(sc.next());
 
+            System.out.println("Enter the police department");
+            police.setDepartment(sc.next());
 
-        PoliceStation policeStation=new PoliceStation();
+            System.out.println("Enter the police gender");
+            police.setGender(Gender.valueOf(sc.next().toUpperCase()));
 
-        policeStation.getPoliceName(police);
-        policeStation.getPoliceName(police1);
-        policeStation.getPoliceName(police2);
-        policeStation.getPoliceName(police3);
-        policeStation.getPoliceName(police4);
-        policeStation.getPoliceName(police5);
+            System.out.println("Enter the police age");
+            police.setAge(sc.nextInt());
 
-        policeStation.getPoliceDetails();
+            policeStation.addPatient(police);
+        }
+        policeStation.getAllPoliceDetails();
+        policeStation.updateNameById(1,"ram");
+        policeStation.updateAgeById(1,27);
+        policeStation.updateRankById(1,"78AIR");
+        policeStation.updateDepartmentById(1,"traffic");
+        policeStation.updateGenderById(1,Gender.MALE);
+        policeStation.getAllPoliceDetails();
+
+        System.out.println("Enter the id to fetch the name:");
+        String policeN=policeStation.getPoliceNameById(sc.nextInt());
+        System.out.println(policeN);
+
+        System.out.println("Enter the id to fetch the rank:");
+        String rank = policeStation.getRankId(sc.nextInt());
+        System.out.println(rank);
+
+        System.out.println("Enter the id to fetch the department:");
+        String dept = policeStation.getDept(sc.nextInt());
+        System.out.println(dept);
+
+        System.out.println("Enter the id to fetch the gender:");
+        Gender gend = policeStation.getGend(sc.nextInt());
+        System.out.println(gend);
+
 
     }
 }

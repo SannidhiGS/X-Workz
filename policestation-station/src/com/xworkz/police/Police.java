@@ -1,5 +1,6 @@
 package com.xworkz.police;
 
+import constant.Gender;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -9,8 +10,12 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Police {
 
+
     private int policeId;
     private String policeName;
-    private String workArea;
-    private String policeAge;
+    private String rank;
+    private String department;
+    private Gender gender;
+    private int age;
+
 }

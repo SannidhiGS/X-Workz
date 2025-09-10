@@ -1,6 +1,7 @@
 package com.xworkz.hospital.patient;
 
 
+import com.xworkz.hospital.constants.Gender;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
