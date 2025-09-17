@@ -1,0 +1,7 @@
+package com.xworkz.card;
+
+public interface PublicTransportCard {
+    void tapCard();
+    void rechargeCard();
+    void viewBalance();
+}

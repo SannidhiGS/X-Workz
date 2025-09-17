@@ -1,0 +1,7 @@
+package com.xworkz.travel;
+
+public interface TicketBooking {
+    void searchTrains();
+    void bookTicket();
+    void cancelTicket();
+}
