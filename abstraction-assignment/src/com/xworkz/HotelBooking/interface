@@ -1,7 +1,0 @@
-package com.xworkz.hotel;
-
-public interface HotelBooking {
-    void searchHotel();
-    void bookRoom();
-    void cancelRoom();
-}
